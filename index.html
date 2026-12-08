@@ -17,21 +17,30 @@
 <body>
 <main>
   <p>Museを開いています…</p>
-  <a class="btn" id="go" href="hatch://">Museを開く</a>
+  <a class="btn" id="go" href="https://muse.ai/">Museを開く</a>
   <p class="sub">自動で開かないときは、上のボタンを押してください。</p>
 </main>
 <script>
 (function () {
   var params = new URLSearchParams(location.search);
-  var target = "hatch://";
   var uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   var slugRe = /^[a-z0-9][a-z0-9-]*$/;
+  var path = null;
   var t = params.get("t");
   var s = params.get("s");
   if (t && uuidRe.test(t)) {
-    target = "hatch://thread/" + t;
+    path = "thread/" + t;
   } else if (s && slugRe.test(s)) {
-    target = "hatch://s/" + s;
+    path = "s/" + s;
+  }
+  var mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  var target;
+  if (!path) {
+    target = mobile ? "hatch://" : "https://muse.ai/";
+  } else if (mobile) {
+    target = "hatch://" + path;
+  } else {
+    target = "https://muse.ai/" + path;
   }
   document.getElementById("go").href = target;
   setTimeout(function () { location.replace(target); }, 600);

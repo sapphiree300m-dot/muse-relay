@@ -15,10 +15,11 @@ GitHub Pages で公開した URL に、クエリパラメータを付けて使�
 - チャットを開く: `https://sapphiree300m-dot.github.io/muse-relay/?t=<チャットのUUID>`
 - スペースを開く: `https://sapphiree300m-dot.github.io/muse-relay/?s=<スペースのスラッグ>`
 
-パラメータは形式を検証し、不正な値のときは `hatch://`（アプリのホーム）へ飛ばします。
+パラメータは形式を検証し、不正な値のときはアプリのホームへ飛ばします。
 ページ自体に UUID やスラッグは含まれていません。
 
 ## 仕様
 
+- 端末で飛び先を切り替えます。スマホ（iPhone / iPad / Android）では `hatch://thread/<UUID>` / `hatch://s/<スラッグ>`、PC では Web版の `https://muse.ai/thread/<UUID>` / `https://muse.ai/s/<スラッグ>` へ飛びます（`hatch://` は PC のブラウザでは開けないため）。
 - 0.6 秒後に自動ジャンプ。自動で開かない場合のためにボタンも置いてあります。
 - 静的ファイル1枚のみ。データ収集はしません（noindex 指定つき）。
